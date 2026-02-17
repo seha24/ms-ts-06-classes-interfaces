@@ -3,16 +3,34 @@
 //---------------------------------------------------------------------------------------------------------------
 //------------------------------------------------ 69. Creating a First Class
 
+// // class User {
+// //   name = 'John';
+// // }
+
 // class User {
-//   name = 'John';
+//   name: string;
+//   age: number;
+
+//   constructor(n: string, a: number) {
+//     this.name = n;
+//     this.age = a;
+//   }
 // }
 
-class User {
-  name: string;
-  age: number;
+//---------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------
+//------------------------------------------------ 70. A Useful TypeScript Shortcut & Compiling to JavaScript
 
-  constructor(n: string, a: number) {
-    this.name = n;
-    this.age = a;
-  }
+class User {
+  constructor(
+    public name: string,
+    public age: number,
+  ) {}
 }
+
+const newUser1 = new User('John', 36);
+const newUser2 = new User('kate', 27);
+
+console.log(newUser1);
+console.log(newUser2);
