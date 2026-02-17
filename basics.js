@@ -19,16 +19,39 @@ Object.defineProperty(exports, "__esModule", { value: true });
 //---------------------------------------------------------------------------------------------------------------
 //---------------------------------------------------------------------------------------------------------------
 //------------------------------------------------ 70. A Useful TypeScript Shortcut & Compiling to JavaScript
+// class User {
+//   constructor(
+//     public name: string,
+//     public age: number,
+//   ) {}
+// }
+// const newUser1 = new User('John', 36);
+// const newUser2 = new User('kate', 27);
+// console.log(newUser1);
+// console.log(newUser2);
+//---------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------
+//------------------------------------------------ 71. Making Sense of public and private
 class User {
     name;
     age;
+    // #role = 'admin';
+    // public hobbies: string[] = [];
+    hobbies = [];
     constructor(name, age) {
         this.name = name;
         this.age = age;
     }
+    greet() {
+        console.log(`Hi, my name is ${this.name} and i'm ${this.age} years old.`);
+    }
 }
 const newUser1 = new User('John', 36);
 const newUser2 = new User('kate', 27);
+newUser1.name = 'Charlie';
+// newUser1.age = 33;
 console.log(newUser1);
 console.log(newUser2);
+newUser1.greet();
 //# sourceMappingURL=basics.js.map
