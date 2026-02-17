@@ -17,6 +17,33 @@
 //---------------------------------------------------------------------------------------------------------------
 //------------------------------------------------ 81. Interfaces As Object Types
 
+// interface Authenticatable {
+//   email: string;
+//   password: string;
+
+//   login(): void;
+//   logout(): void;
+// }
+
+// let user: Authenticatable;
+// user = {
+//   email: 'test@example.com',
+//   password: '1234',
+
+//   login() {
+//     // reach out to a database, check credentials, create a session
+//   },
+
+//   logout() {
+//     // clear the session
+//   },
+// };
+
+//---------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------
+//----------------------------------------- 82. Interfaces vs Type Aliases & Understanding Declaration Merging
+
 interface Authenticatable {
   email: string;
   password: string;
@@ -25,16 +52,6 @@ interface Authenticatable {
   logout(): void;
 }
 
-let user: Authenticatable;
-user = {
-  email: 'test@example.com',
-  password: '1234',
-
-  login() {
-    // reach out to a database, check credentials, create a session
-  },
-
-  logout() {
-    // clear the session
-  },
-};
+interface Authenticatable {
+  role: string;
+}
