@@ -156,47 +156,70 @@
 //---------------------------------------------------------------------------------------------------------------
 //------------------------------------------------ 77. The protected Modifier
 
-class User {
-  protected _firstname: string = '';
-  protected _lastName: string = '';
+// class User {
+//   protected _firstname: string = '';
+//   protected _lastName: string = '';
 
-  set firstName(name: string) {
-    if (name.trim() === '') {
-      throw new Error('Invalid name!');
-    }
-    this._firstname = name;
-  }
+//   set firstName(name: string) {
+//     if (name.trim() === '') {
+//       throw new Error('Invalid name!');
+//     }
+//     this._firstname = name;
+//   }
 
-  set lastName(name: string) {
-    if (name.trim() === '') {
-      throw new Error('Invalid name!');
-    }
-    this._lastName = name;
-  }
+//   set lastName(name: string) {
+//     if (name.trim() === '') {
+//       throw new Error('Invalid name!');
+//     }
+//     this._lastName = name;
+//   }
 
-  get fullName() {
-    return this._firstname + ' ' + this._lastName;
-  }
+//   get fullName() {
+//     return this._firstname + ' ' + this._lastName;
+//   }
 
-  static eid = 'USER';
+//   static eid = 'USER';
 
-  static greet() {
-    console.log('Hello');
+//   static greet() {
+//     console.log('Hello');
+//   }
+// }
+
+// class Employee extends User {
+//   constructor(public jobTitle: string) {
+//     super();
+//     // super.firstName = 'John';
+//   }
+
+//   work() {
+//     console.log((this._firstname = 'John'));
+//     console.log((this._lastName = 'Locke'));
+//     console.log(this.fullName);
+//   }
+// }
+
+// const emp1 = new Employee('worker');
+// emp1.work();
+
+//---------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------
+//------------------------------------------------ 78. Making Sense Of Abstract Classes
+abstract class UIElement {
+  constructor(public identifier: string) {}
+
+  clone(targetLocation: string) {
+    // logic to duplicate the UI element
   }
 }
 
-class Employee extends User {
-  constructor(public jobTitle: string) {
-    super();
-    // super.firstName = 'John';
-  }
+// let uiElement = new UIElement(); //error
 
-  work() {
-    console.log((this._firstname = 'John'));
-    console.log((this._lastName = 'Locke'));
-    console.log(this.fullName);
+class SideDrawerElement extends UIElement {
+  constructor(
+    public identifier: string,
+    public position: 'left' | 'right',
+  ) {
+    super(identifier);
   }
 }
-
-const emp1 = new Employee('worker');
-emp1.work();

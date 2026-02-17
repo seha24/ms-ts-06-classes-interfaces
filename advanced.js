@@ -121,42 +121,63 @@ Object.defineProperty(exports, "__esModule", { value: true });
 //---------------------------------------------------------------------------------------------------------------
 //---------------------------------------------------------------------------------------------------------------
 //------------------------------------------------ 77. The protected Modifier
-class User {
-    _firstname = '';
-    _lastName = '';
-    set firstName(name) {
-        if (name.trim() === '') {
-            throw new Error('Invalid name!');
-        }
-        this._firstname = name;
+// class User {
+//   protected _firstname: string = '';
+//   protected _lastName: string = '';
+//   set firstName(name: string) {
+//     if (name.trim() === '') {
+//       throw new Error('Invalid name!');
+//     }
+//     this._firstname = name;
+//   }
+//   set lastName(name: string) {
+//     if (name.trim() === '') {
+//       throw new Error('Invalid name!');
+//     }
+//     this._lastName = name;
+//   }
+//   get fullName() {
+//     return this._firstname + ' ' + this._lastName;
+//   }
+//   static eid = 'USER';
+//   static greet() {
+//     console.log('Hello');
+//   }
+// }
+// class Employee extends User {
+//   constructor(public jobTitle: string) {
+//     super();
+//     // super.firstName = 'John';
+//   }
+//   work() {
+//     console.log((this._firstname = 'John'));
+//     console.log((this._lastName = 'Locke'));
+//     console.log(this.fullName);
+//   }
+// }
+// const emp1 = new Employee('worker');
+// emp1.work();
+//---------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------
+//------------------------------------------------ 78. Making Sense Of Abstract Classes
+class UIElement {
+    identifier;
+    constructor(identifier) {
+        this.identifier = identifier;
     }
-    set lastName(name) {
-        if (name.trim() === '') {
-            throw new Error('Invalid name!');
-        }
-        this._lastName = name;
-    }
-    get fullName() {
-        return this._firstname + ' ' + this._lastName;
-    }
-    static eid = 'USER';
-    static greet() {
-        console.log('Hello');
+    clone(targetLocation) {
+        // logic to duplicate the UI element
     }
 }
-class Employee extends User {
-    jobTitle;
-    constructor(jobTitle) {
-        super();
-        this.jobTitle = jobTitle;
-        // super.firstName = 'John';
-    }
-    work() {
-        console.log((this._firstname = 'John'));
-        console.log((this._lastName = 'Locke'));
-        console.log(this.fullName);
+// let uiElement = new UIElement(); //error
+class SideDrawerElement extends UIElement {
+    identifier;
+    position;
+    constructor(identifier, position) {
+        super(identifier);
+        this.identifier = identifier;
+        this.position = position;
     }
 }
-const emp1 = new Employee('worker');
-emp1.work();
 //# sourceMappingURL=advanced.js.map
