@@ -24,3 +24,17 @@ interface Authenticatable {
   login(): void;
   logout(): void;
 }
+
+let user: Authenticatable;
+user = {
+  email: 'test@example.com',
+  password: '1234',
+
+  login() {
+    // reach out to a database, check credentials, create a session
+  },
+
+  logout() {
+    // clear the session
+  },
+};
