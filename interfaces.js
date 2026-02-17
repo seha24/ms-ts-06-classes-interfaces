@@ -21,6 +21,10 @@ class AuthenticatableUser {
         //...
     }
 }
+// function authenticate(user: { login(): void }) {}
+function authenticate(user) {
+    user.login();
+}
 let user;
 user = {
     email: 'test@example.com',

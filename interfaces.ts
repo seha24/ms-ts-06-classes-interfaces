@@ -61,6 +61,48 @@
 //---------------------------------------------------------------------------------------------------------------
 //----------------------------------------- 84. Implementing Interfaces
 
+// interface Authenticatable {
+//   email: string;
+//   password: string;
+
+//   login(): void;
+//   logout(): void;
+// }
+
+// class AuthenticatableUser implements Authenticatable {
+//   constructor(
+//     public userName: string,
+//     public email: string,
+//     public password: string,
+//   ) {}
+
+//   login(): void {
+//     //...
+//   }
+//   logout(): void {
+//     //...
+//   }
+// }
+
+// let user: Authenticatable;
+// user = {
+//   email: 'test@example.com',
+//   password: '1234',
+
+//   login() {
+//     // reach out to a database, check credentials, create a session
+//   },
+
+//   logout() {
+//     // clear the session
+//   },
+// };
+
+//---------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------
+//----------------------------------------- 85. Ensuring Base Types with Interfaces
+
 interface Authenticatable {
   email: string;
   password: string;
@@ -82,6 +124,11 @@ class AuthenticatableUser implements Authenticatable {
   logout(): void {
     //...
   }
+}
+
+// function authenticate(user: { login(): void }) {}
+function authenticate(user: Authenticatable) {
+  user.login();
 }
 
 let user: Authenticatable;
