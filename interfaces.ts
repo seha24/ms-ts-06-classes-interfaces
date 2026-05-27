@@ -150,6 +150,57 @@
 //---------------------------------------------------------------------------------------------------------------
 //----------------------------------------- 86. Extending Interfaces
 
+// interface Authenticatable {
+//   email: string;
+//   password: string;
+
+//   login(): void;
+//   logout(): void;
+// }
+
+// interface AuthenticatableAdmin extends Authenticatable {
+//   role: 'admin' | 'superAdmin';
+// }
+
+// class AuthenticatableUser implements Authenticatable {
+//   constructor(
+//     public userName: string,
+//     public email: string,
+//     public password: string,
+//   ) {}
+
+//   login(): void {
+//     //...
+//   }
+//   logout(): void {
+//     //...
+//   }
+// }
+
+// // function authenticate(user: { login(): void }) {}
+// function authenticate(user: Authenticatable) {
+//   user.login();
+// }
+
+// let user: Authenticatable;
+// user = {
+//   email: 'test@example.com',
+//   password: '1234',
+
+//   login() {
+//     // reach out to a database, check credentials, create a session
+//   },
+
+//   logout() {
+//     // clear the session
+//   },
+// };
+
+//---------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------
+//----------------------------------------- 87. How Interfaces Get (Not) Compiled To JavaScript
+
 interface Authenticatable {
   email: string;
   password: string;
